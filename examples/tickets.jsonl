@@ -1,2 +1,2 @@
-{"id":"invoice","input":"Classify this support ticket as billing or technical. Return a JSON object with a single key category. Ticket: The invoice shows two charges for the same month.","expected":{"category":"billing"}}
-{"id":"timeout","input":"Classify this support ticket as billing or technical. Return a JSON object with a single key category. Ticket: The app returns a network timeout every time I refresh.","expected":{"category":"technical"}}
+{"id":"invoice","input":"这条工单是账单问题还是技术问题？返回一个只有 category 字段的 JSON 对象，值为「账单」或「技术」。工单内容：本月账单被重复扣费。","expected":{"category":"账单"}}
+{"id":"timeout","input":"这条工单是账单问题还是技术问题？返回一个只有 category 字段的 JSON 对象，值为「账单」或「技术」。工单内容：每次刷新应用都会出现网络超时。","expected":{"category":"技术"}}

@@ -7,7 +7,7 @@ export const inject = ['skills']
 const instructions = new URL('../skills/fireworks-workbench/SKILL.md', import.meta.url)
 const candidate = {
   name,
-  description: 'Compare Fireworks AI models against labelled JSON examples, interpret the evidence, and verify the selected model in DeepSeek Harness.',
+  description: '用带标签的 JSON 样本比较 Fireworks AI 模型，解释评测结果，并在 DeepSeek Harness 中验证选定模型。Compare Fireworks models on labelled examples and verify the chosen model in DSH.',
   provider: name,
   invocation: { modelInvocable: true, userInvocable: true },
   resourceBase: { kind: 'directory', path: fileURLToPath(new URL('.', instructions)) },

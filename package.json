@@ -1,7 +1,7 @@
 {
   "name": "dsh-fireworks",
-  "version": "0.1.0",
-  "description": "Compare Fireworks AI models on your own labelled examples, then verify the selected model in DeepSeek Harness.",
+  "version": "0.1.1",
+  "description": "适用于 DeepSeek Harness（DSH）的 Fireworks AI 模型工作台，支持用自有样本比较模型并验证接入。",
   "type": "module",
   "repository": {
     "type": "git",
@@ -10,9 +10,14 @@
   "license": "MIT",
   "author": "dushaobindoudou",
   "keywords": [
+    "dsh",
     "dsh-plugin",
+    "deepseek",
     "deepseek-harness",
+    "cordis",
     "fireworks-ai",
+    "ai-sdk",
+    "model-evaluation",
     "evals"
   ],
   "exports": {
@@ -28,7 +33,9 @@
     "skills",
     "examples",
     "docs",
-    "cordis.patch.yml"
+    "cordis.patch.yml",
+    "README.en.md",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=22",
@@ -46,5 +53,9 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
+  },
+  "homepage": "https://github.com/dushaobindoudou/dsh-fireworks#readme",
+  "bugs": {
+    "url": "https://github.com/dushaobindoudou/dsh-fireworks/issues"
   }
 }

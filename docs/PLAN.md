@@ -16,4 +16,4 @@
 - npm 同时提供独立 CLI 与供 DSH 安装的 Skill。DSH 会话推理继续使用原生 Fireworks 路由。评测复用 Vercel [AI SDK Fireworks provider](https://ai-sdk.dev/providers/ai-sdk-providers/fireworks)。训练使用 [Fireworks 官方 SFT 配方](https://docs.fireworks.ai/fine-tuning/training-api/cookbook/sft)。
 - 验收包括使用本地 mock 验证真实 SDK 调用、逐条评分和输出，随后安装 npm tarball 及 DSH bundle，验证 Skill 可见。真实账号试验使用非敏感样本和明确的模型及规模。
 
-研发调查见 [dsh-xx 的项目记录](../../dsh-xx/projects/dsh-fireworks/integration-research.md)。
+接口参考见 [DSH 模型配置](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/providers.md)、[Fireworks 部署 API](https://docs.fireworks.ai/api-reference/create-deployment)和 [Fireworks 训练后评估](https://docs.fireworks.ai/fine-tuning/evaluating-fine-tuned-models)。
