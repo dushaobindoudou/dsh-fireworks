@@ -1,0 +1,2 @@
+{"id":"invoice","input":"Classify this support ticket as billing or technical. Return a JSON object with a single key category. Ticket: The invoice shows two charges for the same month.","expected":{"category":"billing"}}
+{"id":"timeout","input":"Classify this support ticket as billing or technical. Return a JSON object with a single key category. Ticket: The app returns a network timeout every time I refresh.","expected":{"category":"technical"}}
