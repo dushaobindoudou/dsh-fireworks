@@ -6,14 +6,8 @@ import { generateText } from 'ai'
 
 const defaultInstructions = 'Return only a valid JSON value that answers the user request. Do not use Markdown fences or add commentary.'
 
-export function prepareEvaluation(dataset, models, maxOutputTokens) {
-  if (models.length === 0 || models.some(model => !model.trim()) || new Set(models).size !== models.length) {
-    throw new Error('Supply at least one unique model ID with --model.')
-  }
-  if (!Number.isSafeInteger(maxOutputTokens) || maxOutputTokens < 1) {
-    throw new Error('--max-output-tokens must be a positive integer.')
-  }
-
+/** Parse a labelled JSONL dataset without requiring models. */
+export function parseDataset(dataset) {
   const ids = new Set()
   const cases = []
   for (const [index, line] of dataset.toString('utf8').split(/\r?\n/).entries()) {
@@ -36,12 +30,26 @@ export function prepareEvaluation(dataset, models, maxOutputTokens) {
     cases.push(example)
   }
   if (cases.length === 0) throw new Error('The dataset has no examples.')
+  return {
+    cases,
+    datasetSha256: createHash('sha256').update(dataset).digest('hex'),
+  }
+}
 
+export function prepareEvaluation(dataset, models, maxOutputTokens) {
+  if (models.length === 0 || models.some(model => !model.trim()) || new Set(models).size !== models.length) {
+    throw new Error('Supply at least one unique model ID with --model.')
+  }
+  if (!Number.isSafeInteger(maxOutputTokens) || maxOutputTokens < 1) {
+    throw new Error('--max-output-tokens must be a positive integer.')
+  }
+
+  const { cases, datasetSha256 } = parseDataset(dataset)
   return {
     cases,
     models,
     maxOutputTokens,
-    datasetSha256: createHash('sha256').update(dataset).digest('hex'),
+    datasetSha256,
   }
 }
 
@@ -101,10 +109,12 @@ async function evaluateCase(model, example, maxOutputTokens, signal) {
   }
 }
 
-export async function evaluate(experiment, { apiKey, fetch, signal } = {}) {
+export async function evaluate(experiment, { apiKey, fetch, signal, onProgress } = {}) {
   if (!apiKey?.trim()) throw new Error('Set FIREWORKS_API_KEY before running an evaluation.')
   const fireworks = createFireworks({ apiKey, fetch })
   const results = []
+  const total = experiment.models.length * experiment.cases.length
+  let done = 0
 
   for (const modelId of experiment.models) {
     const model = fireworks(modelId)
@@ -112,6 +122,8 @@ export async function evaluate(experiment, { apiKey, fetch, signal } = {}) {
     for (const example of experiment.cases) {
       signal?.throwIfAborted()
       cases.push(await evaluateCase(model, example, experiment.maxOutputTokens, signal))
+      done += 1
+      onProgress?.({ done, total, model: modelId, caseId: example.id })
     }
     const passed = cases.filter(example => example.status === 'passed').length
     const errors = cases.filter(example => example.status === 'request_error').length

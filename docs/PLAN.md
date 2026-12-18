@@ -2,6 +2,14 @@
 
 `dsh-fireworks` 是独立的 npm 包和 DSH bundle，面向需要用自己的 Fireworks 账号选型、验证和部署模型的开发者。
 
+## 已交付（0.2.0）
+
+- CLI、Skill 与 DSH Web 工作台共用同一套评测流程和本地工作区。
+- 工作台覆盖概览、对比、样本、报告、接入五个页签，注册 `main`、`settings.section`、`sidebar.panellist`。
+- 对比先预览请求数与输出预算，确认后在宿主后台运行并轮询进度；缺 Key 时可预览、浏览与导出报告。
+- 8 个 Agent 工具复用同一 Remote；报告不保存样本原文。
+- 详细架构与验证方法见 [WORKBENCH.md](WORKBENCH.md)。
+
 ## 交付顺序
 
 1. **可复跑的选型**。以有标签的 JSONL 样本比较 Fireworks 模型，记录逐条诊断、通过率、延迟和 token 用量。CLI 与 DSH Skill 共用评测流程。模型接入沿用 DSH 的原生配置。

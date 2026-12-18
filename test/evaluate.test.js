@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import test from 'node:test'
 import { describeEvaluation, evaluate, prepareEvaluation } from '../src/evaluate.js'
-import { apply } from '../src/plugin.js'
+import { apply } from '../index.js'
 
 const dataset = Buffer.from([
   JSON.stringify({ id: 'match', input: 'Classify: refund', expected: { category: 'billing', urgent: false } }),
@@ -60,7 +60,12 @@ test('the CLI previews a comparison using the packaged example', () => {
 
 test('the DSH plugin registers a readable bundled Skill', async () => {
   let registration
-  apply({ skills: { registerProvider(factory) { registration = factory() } } })
+  const ctx = {
+    get(name) { return name === 'skills' ? { registerProvider(factory) { registration = factory() } } : undefined },
+    effect(fn) { fn(); return () => {} },
+    logger: { info() {}, warn() {} },
+  }
+  apply(ctx, { homeDir: '/tmp/dsh-fireworks-test-home' })
   const [candidate] = await registration.list()
   const skill = await registration.get(candidate)
   assert.equal(candidate.name, 'fireworks-workbench')
